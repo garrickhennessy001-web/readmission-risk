@@ -1,0 +1,13 @@
+# Pinned direct dependencies (resolved on Python 3.14, 2026-12-03).
+# Install:  python -m pip install -r requirements.txt
+
+# --- core analysis ---
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+
+# --- notebooks ---
+jupyterlab==4.6.7
+ipykernel==7.4.0
