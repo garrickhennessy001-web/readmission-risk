@@ -7,7 +7,7 @@
 |---|---|
 | **Model** | Gradient boosting classifier (scikit-learn `HistGradientBoostingClassifier`, learning rate 0.05, early stopping), inside a preprocessing pipeline (median imputation, one-hot encoding with rare categories grouped) |
 | **Version / date** | v1.0 – December 2026 |
-| **Owner** | Garrick Hennessy – portfolio project |
+| **Owner** | [your name] – portfolio project |
 | **Output** | A risk score between 0 and 1: the estimated probability of readmission within 30 days of discharge |
 | **Decision rule** | Enrol the top 20% of discharged patients by score (on historical data: score ≥ 0.15) |
 | **Training data period** | US hospital encounters, 1999–2008 |
@@ -35,10 +35,10 @@
 - **Gain over the current rule:** +0.05 recall (0.035–0.069), i.e. **≈ 6 (4–8) extra readmissions caught per 1,000 discharges** at the same nurse capacity.
 - **Test agrees with cross-validation** (CV recall 0.39, PR-AUC 0.23): no sign of overfitting or leakage.
 - **Calibration:** mean predicted risk 0.113 vs actual 0.113 (Brier 0.095); scores can be read as probabilities.
-- **Economics (base case: €600 programme cost, 25% effectiveness, €15,000 per readmission):** break-even risk 0.16; ≈ €21,600 more net benefit per 1,000 discharges than the current rule (≈ €430k/year at 20,000 discharges). Highly sensitive to programme effectiveness.
+- **Economics (base case: $600 programme cost, 25% effectiveness, $15,000 per readmission):** break-even risk 0.16; ≈ $21,600 more net benefit per 1,000 discharges than the current rule (≈ $430k/year at 20,000 discharges). Highly sensitive to programme effectiveness.
 
 ## 5. Fairness
-Audited on out-of-fold predictions using **equal recall** as the main criterion (the harm is *missing* a patient who needs help). Race is never a model input. No meaningful gap by race (Caucasian 0.39 vs African American 0.41, overlapping intervals) or gender; calibration within ±0.01 in every group. A **real age gap** exists: patients aged 90+ have recall 0.32 vs 0.39 overall, caused by the model's reliance on prior hospital use rather than by the age column (removing age changes nothing). The model **outperforms the current rule in every group audited**, including 90+ (0.32 vs 0.28) and patients with no prior stays (0.15 vs 0.00). Small groups (e.g. Asian patients) are too small for firm conclusions; unknown race reflects hospital recording practice and is not audited as a group.
+Audited on out-of-fold predictions using **equal recall** as the main criterion (the harm is *missing* a patient who needs help). Race is never a model input. No meaningful gap by race (Caucasian 0.39 vs African American 0.41, overlapping intervals) or gender; calibration within ±0.01 in every group. A **real age gap** exists: patients aged 90+ have recall 0.32 vs 0.39 overall, caused by the model's reliance on prior hospital use rather than by the age column (removing age changes nothing). The model **outperforms the current rule in every race, gender and adult age group**, including 90+ (0.32 vs 0.28), and for patients with no prior stays (0.15 vs 0.00). Two exceptions: the very small 10–20 age band (32 readmissions; 0.16 vs 0.41), and patients with 1+ prior stays (0.64 vs 0.69), because the model moves some places from repeat patients to first-time patients. Small groups (e.g. Asian patients) are too small for firm conclusions; unknown race reflects hospital recording practice and is not audited as a group.
 
 ## 6. Explanations
 - **Global:** permutation importance on unseen patients. The two dominant drivers are **number of prior inpatient stays** and **discharge destination** (rehab and nursing facilities raise risk); then total hospital contacts, insurance type, specialty, main diagnosis, ER visits and age.
