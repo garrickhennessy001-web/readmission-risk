@@ -7,7 +7,7 @@
 |---|---|
 | **Model** | Gradient boosting classifier (scikit-learn `HistGradientBoostingClassifier`, learning rate 0.05, early stopping), inside a preprocessing pipeline (median imputation, one-hot encoding with rare categories grouped) |
 | **Version / date** | v1.0 – December 2026 |
-| **Owner** | [your name] – portfolio project |
+| **Owner** | Garrick Hennessy – portfolio project |
 | **Output** | A risk score between 0 and 1: the estimated probability of readmission within 30 days of discharge |
 | **Decision rule** | Enrol the top 20% of discharged patients by score (on historical data: score ≥ 0.15) |
 | **Training data period** | US hospital encounters, 1999–2008 |
